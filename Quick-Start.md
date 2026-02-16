@@ -1,34 +1,46 @@
-# Quick Start
+# 🚀 Quick Start
 
-Get up and running with PYAI in 5 minutes.
+Get PYAI running in 5 minutes.
+
+---
 
 ## Installation
 
 ```bash
+# Basic installation
 pip install pyagent
+
+# With OpenAI support
+pip install pyagent[openai]
+
+# With Azure OpenAI + Azure AD
+pip install pyagent[azure]
+
+# Everything
+pip install pyagent[all]
 ```
 
-For Azure OpenAI with Azure AD authentication:
-```bash
-pip install pyagent[azure]
-```
+---
 
 ## Configuration
 
-Set your API keys:
+### Option 1: OpenAI
 
 ```bash
-# OpenAI
-export OPENAI_API_KEY=sk-your-key
-
-# Azure OpenAI (uses Azure AD - no API key needed!)
-export AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
-export AZURE_OPENAI_DEPLOYMENT=gpt-4o-mini
+export OPENAI_API_KEY=sk-your-api-key
 ```
 
-## Hello World
+### Option 2: Azure OpenAI (Recommended for Enterprise)
 
-### One-Liner API
+```bash
+export AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
+export AZURE_OPENAI_DEPLOYMENT=gpt-4o-mini
+# No API key needed - uses Azure AD via az login
+```
+
+---
+
+## Your First Line of AI
 
 ```python
 from pyagent import ask
@@ -37,24 +49,49 @@ answer = ask("What is the capital of France?")
 print(answer)  # Paris
 ```
 
-### Agent with Tools
+That's it. One line. No configuration classes. No chains. No boilerplate.
+
+---
+
+## Execution Flow
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+sequenceDiagram
+    participant User
+    participant PYAI
+    participant LLM
+    
+    User->>PYAI: ask("question")
+    PYAI->>PYAI: Auto-detect provider
+    PYAI->>PYAI: Build prompt
+    PYAI->>LLM: API call
+    LLM-->>PYAI: Response
+    PYAI-->>User: Answer string
+```
+
+---
+
+## More Examples
+
+### Research a Topic
 
 ```python
-from pyagent import Agent, Runner
-from pyagent.skills import tool
+from pyagent import research
 
-@tool(description="Get weather for a city")
-async def get_weather(city: str) -> str:
-    return f"Weather in {city}: Sunny, 72°F"
+result = research("AI trends in 2026")
+print(result.summary)
+print(result.key_points)
+```
 
-agent = Agent(
-    name="WeatherBot",
-    instructions="Help users with weather information.",
-    tools=[get_weather]
-)
+### Summarize a Document
 
-result = Runner.run_sync(agent, "What's the weather in Tokyo?")
-print(result.final_output)
+```python
+from pyagent import summarize
+
+summary = summarize("./report.pdf")
+# Or summarize a URL
+summary = summarize("https://example.com/article")
 ```
 
 ### RAG in 2 Lines
@@ -62,13 +99,54 @@ print(result.final_output)
 ```python
 from pyagent import rag
 
-docs = rag.index("./documents")
+docs = rag.index("./documents/")
 answer = docs.ask("What is the main conclusion?")
 ```
 
+### Create an Agent
+
+```python
+from pyagent import Agent, Runner
+
+agent = Agent(
+    name="Helper",
+    instructions="You are a helpful assistant."
+)
+
+result = Runner.run_sync(agent, "Tell me a joke")
+print(result.final_output)
+```
+
+---
+
 ## Next Steps
 
-- [[Three Dimensions]] - Understand the PYAI architecture
-- [[One-Liner APIs]] - Explore all easy/ module functions
-- [[Agent Framework]] - Build sophisticated agents
-- [[Multi-Agent Systems]] - Orchestrate teams of agents
+- [[Installation]] — Detailed installation options
+- [[Configuration]] — All configuration options
+- [[Easy-Module]] — All one-liner APIs
+- [[Core-Module]] — Agent framework details
+
+---
+
+## Architecture Context
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+flowchart LR
+    subgraph QuickStart["You Are Here"]
+        QS["Quick Start"]
+    end
+    
+    subgraph Next["Next Steps"]
+        N1["Easy Module"]
+        N2["Core Module"]
+        N3["Workflows"]
+    end
+    
+    QS --> N1
+    QS --> N2
+    N1 --> N3
+    N2 --> N3
+```
+
+➡️ [[Home]] | [[Installation]] | [[Easy-Module]]

@@ -1,167 +1,266 @@
-# Azure AD Authentication
+# 🔐 Azure AD Auth
 
-Enterprise-grade authentication without API keys.
+Enterprise authentication using Azure Active Directory.
 
 ---
 
 ## Overview
 
-PYAI supports Azure AD authentication for Azure OpenAI, enabling:
+PYAI supports Azure AD authentication for Azure OpenAI, eliminating the need for API keys. This is the recommended approach for enterprise environments.
 
-- **No hardcoded API keys** in code or environment
-- **Identity-based access** using your Azure credentials
-- **Managed Identity support** for Azure-hosted applications
-- **RBAC integration** for access control
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+flowchart LR
+    subgraph Auth["Azure AD Authentication"]
+        A["PYAI"] --> D["DefaultAzureCredential"]
+        D --> C1["az login"]
+        D --> C2["Managed Identity"]
+        D --> C3["Service Principal"]
+        D --> C4["VS Code"]
+        
+        D --> T["Access Token"]
+        T --> AO["Azure OpenAI"]
+    end
+```
 
 ---
 
-## How It Works
+## Benefits
 
-PYAI uses Azure's `DefaultAzureCredential` which automatically tries:
-
-1. **Environment credentials** (service principal)
-2. **Managed Identity** (Azure VMs, App Service, AKS)
-3. **Azure CLI** (`az login`)
-4. **Visual Studio Code** (Azure extension)
-5. **Azure PowerShell** (`Connect-AzAccount`)
+| Aspect | API Key | Azure AD |
+|--------|---------|----------|
+| **Security** | Key in code/env | No secrets |
+| **Rotation** | Manual | Automatic |
+| **Audit** | Limited | Full Azure logs |
+| **Access Control** | All or nothing | RBAC |
+| **Compliance** | Difficult | Enterprise-ready |
 
 ---
 
 ## Setup
 
-### Step 1: Configure Environment
+### Step 1: Install Dependencies
 
 ```bash
+pip install pyagent[azure]
+```
+
+### Step 2: Configure Environment
+
+```bash
+# Set Azure OpenAI endpoint and deployment
 export AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
 export AZURE_OPENAI_DEPLOYMENT=gpt-4o-mini
+
 # No API key needed!
 ```
 
-### Step 2: Authenticate
-
-Choose one method:
-
-#### Option A: Azure CLI (Development)
+### Step 3: Azure Login
 
 ```bash
+# Login to Azure
 az login
+
+# If multiple subscriptions, select the right one
+az account set --subscription "Your Subscription"
 ```
 
-#### Option B: VS Code (Development)
-
-- Install Azure Account extension
-- Sign in via Command Palette: "Azure: Sign In"
-
-#### Option C: Managed Identity (Production)
-
-Enable on your Azure resource (VM, App Service, AKS, etc.)
-
-#### Option D: Service Principal (CI/CD)
-
-```bash
-export AZURE_CLIENT_ID=your-client-id
-export AZURE_CLIENT_SECRET=your-client-secret
-export AZURE_TENANT_ID=your-tenant-id
-```
-
-### Step 3: Use PYAI
+### Step 4: Use PYAI
 
 ```python
 from pyagent import ask
 
-# Just works! Uses your Azure credentials automatically
-answer = ask("Hello, world!")
+# Just works - Azure AD handles authentication
+answer = ask("What is the capital of France?")
+print(answer)
 ```
 
 ---
 
-## Azure RBAC
+## Authentication Methods
 
-Assign the **Cognitive Services OpenAI User** role:
+### DefaultAzureCredential (Recommended)
+
+PYAI uses `DefaultAzureCredential` which tries multiple authentication methods:
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+flowchart TB
+    subgraph Chain["Credential Chain"]
+        DC["DefaultAzureCredential"] --> E1["Environment"]
+        E1 --> E2["Workload Identity"]
+        E2 --> E3["Managed Identity"]
+        E3 --> E4["Azure CLI"]
+        E4 --> E5["Azure PowerShell"]
+        E5 --> E6["VS Code"]
+        E6 --> E7["Azure Developer CLI"]
+    end
+```
+
+| Method | Use Case |
+|--------|----------|
+| Environment | CI/CD pipelines |
+| Managed Identity | Azure VMs, App Service |
+| Azure CLI | Local development |
+| VS Code | VS Code debugging |
+
+---
+
+## Local Development
+
+### Using Azure CLI
 
 ```bash
-az role assignment create \
-  --assignee your-user@domain.com \
-  --role "Cognitive Services OpenAI User" \
-  --scope /subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.CognitiveServices/accounts/{account}
+# Login
+az login
+
+# Verify
+az account show
+
+# Use PYAI
+python my_script.py
+```
+
+### Using VS Code
+
+1. Install Azure Account extension
+2. Sign in with Azure account
+3. PYAI automatically uses VS Code credentials
+
+---
+
+## Production Deployment
+
+### Azure VM with Managed Identity
+
+```python
+# No code changes needed
+# Managed Identity is automatically used
+
+from pyagent import ask
+answer = ask("Hello!")  # Uses VM's managed identity
+```
+
+### Azure App Service
+
+1. Enable System Assigned Managed Identity
+2. Grant "Cognitive Services OpenAI User" role
+3. Deploy - authentication is automatic
+
+### Kubernetes with Workload Identity
+
+```yaml
+# Pod configuration
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    azure.workload.identity/use: "true"
+spec:
+  serviceAccountName: pyai-service-account
+  containers:
+  - name: app
+    image: your-app
 ```
 
 ---
 
-## Explicit Provider
+## RBAC Requirements
+
+Grant the identity the required role:
+
+```bash
+# Get your identity's principal ID
+az ad signed-in-user show --query id -o tsv
+
+# Grant role on Azure OpenAI resource
+az role assignment create \
+  --assignee <principal-id> \
+  --role "Cognitive Services OpenAI User" \
+  --scope /subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.CognitiveServices/accounts/<resource>
+```
+
+### Required Roles
+
+| Role | Permission |
+|------|------------|
+| Cognitive Services OpenAI User | Use models |
+| Cognitive Services OpenAI Contributor | Manage + use |
+
+---
+
+## Explicit Credential Usage
 
 ```python
-from pyagent import Agent
-from pyagent.core import AzureOpenAIProvider, LLMConfig
+from azure.identity import DefaultAzureCredential, AzureCliCredential
+from pyagent.core.llm import OpenAIProvider
 
-# Azure AD authentication (no api_key)
-provider = AzureOpenAIProvider(LLMConfig(
-    api_base="https://your-resource.openai.azure.com/",
-    model="gpt-4o-mini",
-    api_version="2024-02-15-preview"
-))
+# Use specific credential
+credential = AzureCliCredential()
 
-agent = Agent(
-    name="EnterpriseBot",
-    instructions="You are a helpful assistant.",
-    llm=provider
+provider = OpenAIProvider(
+    endpoint="https://your-resource.openai.azure.com/",
+    deployment="gpt-4o-mini",
+    credential=credential
 )
 ```
 
 ---
 
-## Managed Identity Example
+## Service Principal (CI/CD)
 
-For Azure-hosted applications:
+```bash
+# Set environment variables
+export AZURE_CLIENT_ID=<app-id>
+export AZURE_CLIENT_SECRET=<secret>
+export AZURE_TENANT_ID=<tenant-id>
 
-```python
-# app.py - No credentials in code!
-import os
-os.environ["AZURE_OPENAI_ENDPOINT"] = "https://myorg.openai.azure.com/"
-os.environ["AZURE_OPENAI_DEPLOYMENT"] = "gpt-4o-mini"
-
-from pyagent import ask
-
-# Uses the app's Managed Identity
-answer = ask("Process this request...")
+# DefaultAzureCredential will use these automatically
 ```
 
 ---
 
 ## Troubleshooting
 
-### "Authentication failed"
+### Error: No credential found
 
-1. Verify you're logged in: `az account show`
-2. Check role assignment: "Cognitive Services OpenAI User"
-3. Verify endpoint format: `https://{name}.openai.azure.com/`
+```bash
+# Verify Azure CLI login
+az account show
 
-### "Deployment not found"
+# Re-login if needed
+az login
+```
 
-1. Check deployment name matches `AZURE_OPENAI_DEPLOYMENT`
-2. Verify deployment is active in Azure Portal
+### Error: Access denied
 
-### "Token expired"
+```bash
+# Check role assignments
+az role assignment list --assignee <your-object-id>
 
-1. Re-authenticate: `az login`
-2. For VS Code: "Azure: Sign Out" then "Azure: Sign In"
+# Grant required role
+az role assignment create --assignee <id> --role "Cognitive Services OpenAI User" --scope <resource-id>
+```
+
+### Error: Token expired
+
+DefaultAzureCredential automatically refreshes tokens. If issues persist:
+
+```bash
+az logout
+az login
+```
 
 ---
 
-## Benefits
+## Security Best Practices
 
-| API Key Auth | Azure AD Auth |
-|--------------|---------------|
-| Key in environment | No key needed |
-| Key rotation required | Automatic token refresh |
-| Shared credentials | Identity-based |
-| No audit trail | Full Azure audit logs |
-| Manual revocation | RBAC control |
+1. **Never commit API keys** - Use Azure AD instead
+2. **Use Managed Identity** in production
+3. **Apply least privilege** - Only grant necessary roles
+4. **Enable Azure AD audit logs** for compliance
+5. **Rotate credentials** for service principals regularly
 
 ---
 
-## Next Steps
-
-- [[Configuration]] - Other configuration options
-- [[Agent]] - Create agents with Azure OpenAI
-- [[Sessions]] - Persistent conversation state
+➡️ [[Configuration]] | [[Sessions-Module]] | [[Home]]

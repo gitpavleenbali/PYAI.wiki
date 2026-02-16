@@ -1,6 +1,31 @@
-# Software Factories
+# 🏭 Software Factories
 
-A **Software Factory** is a system that generates software, not just code snippets. PYAI provides the intelligence engine to build them.
+The vision of self-generating software systems.
+
+---
+
+## What is a Software Factory?
+
+A **Software Factory** is a system that generates software, not just code snippets. It represents the **third dimension** of PYAI — where AI doesn't just assist development, it performs development.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+flowchart LR
+    subgraph Traditional["Traditional Development"]
+        T1["💡 Idea"] --> T2["📝 Design"]
+        T2 --> T3["⌨️ Code"]
+        T3 --> T4["🧪 Test"]
+        T4 --> T5["🐛 Debug"]
+        T5 -->|"repeat"| T3
+    end
+    
+    subgraph Factory["Software Factory"]
+        F1["💡 Idea"] --> F2["💬 Describe"]
+        F2 --> F3["🏭 Generate"]
+        F3 --> F4["✅ Validate"]
+        F4 --> F5["🚀 Deploy"]
+    end
+```
 
 ---
 
@@ -8,216 +33,304 @@ A **Software Factory** is a system that generates software, not just code snippe
 
 > *"The best code is the code you never had to write. The best software is the software that writes itself."*
 
-Software Factories represent the future of development — where AI doesn't just assist programmers, it becomes the programmer. PYAI is building the foundation for this future.
+Traditional software development is:
+- **Labor-intensive**: Developers manually write every line
+- **Error-prone**: Humans make mistakes
+- **Slow**: Days or weeks per feature
+- **Expensive**: Skilled developers are costly
+
+Software Factories are:
+- **Automated**: AI generates the code
+- **Self-correcting**: AI debugs its own output
+- **Fast**: Minutes per feature
+- **Scalable**: One engineer can build what previously required a team
 
 ---
 
-## Traditional Development vs Software Factory
+## Traditional vs Factory
 
-| Traditional | Software Factory |
-|-------------|------------------|
-| Write code manually | Describe what you need |
-| Debug line by line | Self-healing systems |
-| Copy-paste patterns | Intelligent pattern synthesis |
-| Manual testing | Auto-generated test suites |
-| Static architecture | Evolving, adaptive systems |
-| Hours of boilerplate | Seconds to working code |
-| Human bottleneck | Infinite scalability |
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+flowchart TB
+    subgraph Traditional["Traditional Process"]
+        direction TB
+        T1["Requirements"] --> T2["Architecture"]
+        T2 --> T3["Implementation"]
+        T3 --> T4["Testing"]
+        T4 --> T5["Bug Fixing"]
+        T5 --> T6["Documentation"]
+        T6 --> T7["Deployment"]
+    end
+    
+    subgraph Factory["Factory Process"]
+        direction TB
+        F1["Natural Language<br/>Description"] --> F2["Automated<br/>Generation"]
+        F2 --> F3["Self-Testing"]
+        F3 --> F4["Auto-Deploy"]
+    end
+```
+
+| Aspect | Traditional | Software Factory |
+|--------|-------------|------------------|
+| **Input** | Technical specs | Natural language |
+| **Process** | Manual coding | AI generation |
+| **Testing** | Manual test writing | Auto-generated tests |
+| **Debugging** | Line-by-line analysis | Self-healing |
+| **Documentation** | Afterthought | Integrated |
+| **Time** | Days/Weeks | Minutes/Hours |
+| **Cost** | High (labor) | Low (compute) |
 
 ---
 
-## How It Works
+## Building Blocks
 
-### 1. Describe
-
-Natural language descriptions become working software:
+### Dimension 1: Cognitive Primitives
 
 ```python
-from pyagent import code
+from pyagent import ask, summarize, extract, generate
 
-# Describe what you want
-result = code.write("""
-    Build a REST API for todo management:
-    - CRUD operations for todos
-    - User authentication with JWT
-    - SQLite database
-    - Input validation
-    - Error handling
-""")
-
-print(result.code)  # Complete implementation
-print(result.tests)  # Generated test suite
+# The atomic operations that power factories
+answer = ask("How should this API be structured?")
+summary = summarize(requirements_doc)
+entities = extract(specs, ["endpoints", "auth", "models"])
+code = generate("REST endpoint", type="code")
 ```
 
-### 2. Extend
-
-Intelligent expansion of existing codebases:
+### Dimension 2: Orchestrated Workflows
 
 ```python
-# Add features to existing code
-enhanced = code.extend(
-    existing_code,
-    "Add rate limiting and caching"
-)
-```
-
-### 3. Refactor
-
-Transform architecture while preserving logic:
-
-```python
-# Convert to new architecture
-modernized = code.refactor(
-    old_code,
-    goal="async architecture with dependency injection"
-)
-```
-
-### 4. Self-Heal
-
-Automatic error detection and fixing:
-
-```python
-# Debug and fix automatically
-fixed = code.debug("TypeError: cannot unpack non-iterable NoneType")
-print(fixed.explanation)  # Understand the issue
-print(fixed.solution)     # Get the fix
-```
-
----
-
-## The Intelligence Stack
-
-Software Factories are built on the PYAI Intelligence Stack:
-
-```
-┌──────────────────────────────────────────────────────────┐
-│                    YOUR APPLICATION                       │
-├──────────────────────────────────────────────────────────┤
-│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐     │
-│  │ PyAgent │  │ PyFlow  │  │PyVision │  │ PyVoice │     │
-│  │ Agents  │  │Workflow │  │ Vision  │  │  Audio  │     │
-│  └────┬────┘  └────┬────┘  └────┬────┘  └────┬────┘     │
-│       │            │            │            │           │
-│  ┌────▼────────────▼────────────▼────────────▼────┐     │
-│  │              PYAI INTELLIGENCE ENGINE           │     │
-│  │  • Unified Memory  • Context Management         │     │
-│  │  • Model Routing   • Intelligent Caching        │     │
-│  └────────────────────────────────────────────────┘     │
-├──────────────────────────────────────────────────────────┤
-│     Azure OpenAI  |  OpenAI  |  Anthropic  |  Ollama    │
-└──────────────────────────────────────────────────────────┘
-```
-
----
-
-## Code Operations
-
-The `code` module in PYAI provides the building blocks for Software Factories:
-
-### code.write()
-Generate new code from descriptions.
-
-```python
-from pyagent import code
-
-result = code.write("fibonacci function with memoization")
-print(result)  # Complete, working implementation
-```
-
-### code.review()
-Automated code review with scoring.
-
-```python
-review = code.review(my_code)
-print(review.issues)       # List of problems
-print(review.suggestions)  # Improvement ideas
-print(review.score)        # Quality score 0-100
-```
-
-### code.debug()
-Fix errors with explanations.
-
-```python
-solution = code.debug("IndexError: list index out of range")
-print(solution.cause)       # Root cause
-print(solution.fix)         # Code fix
-print(solution.prevention)  # How to prevent
-```
-
-### code.explain()
-Understand complex code.
-
-```python
-explanation = code.explain(complex_function)
-print(explanation.summary)      # What it does
-print(explanation.step_by_step) # How it works
-print(explanation.examples)     # Usage examples
-```
-
-### code.refactor()
-Transform code architecture.
-
-```python
-improved = code.refactor(old_code, goal="readability")
-improved = code.refactor(old_code, goal="performance")
-improved = code.refactor(old_code, goal="testability")
-```
-
----
-
-## Real-World Example
-
-Building a complete microservice in seconds:
-
-```python
-from pyagent import code, Agent
+from pyagent import Agent
 from pyagent.blueprint import Workflow, Step
 
-# Agent specialized in different aspects
-architect = Agent(name="Architect", instructions="Design system architecture")
-backend = Agent(name="Backend", instructions="Implement backend services")
-tester = Agent(name="Tester", instructions="Write comprehensive tests")
-documenter = Agent(name="Documenter", instructions="Write documentation")
+architect = Agent(name="Architect", instructions="Design systems")
+coder = Agent(name="Coder", instructions="Implement designs")
+tester = Agent(name="Tester", instructions="Write tests")
+reviewer = Agent(name="Reviewer", instructions="Review code")
 
-# The Software Factory workflow
-factory = (Workflow("MicroserviceFactory")
+factory = (Workflow("CodeFactory")
     .add_step(Step("design", architect))
-    .add_step(Step("implement", backend))
+    .add_step(Step("implement", coder))
     .add_step(Step("test", tester))
-    .add_step(Step("document", documenter))
+    .add_step(Step("review", reviewer))
     .build())
+```
 
-# Generate complete microservice
-result = await factory.run("""
-    Create a user authentication microservice with:
-    - JWT token-based auth
-    - OAuth2 social login
-    - Password reset flow
-    - Rate limiting
-    - Audit logging
+### Dimension 3: Self-Generating Systems
+
+```python
+from pyagent import code
+
+# The factory in action
+api = code.write("""
+Create a REST API for user management with:
+- User registration and auth (JWT)
+- CRUD operations
+- Role-based access control
+- PostgreSQL database
+- FastAPI framework
 """)
 
-# Result contains: architecture, code, tests, docs
+# Self-review and improve
+review = code.review(api)
+improved = code.refactor(api, issues=review.issues)
+
+# Auto-generate tests
+tests = code.test(improved)
+
+# Auto-generate documentation
+docs = code.document(improved)
 ```
 
 ---
 
-## The Future
+## Factory Architecture
 
-The PYAI roadmap leads to fully autonomous software development:
-
-| Milestone | Description |
-|-----------|-------------|
-| **PyAgent** | Core intelligence SDK *(Available now)* |
-| **PyFlow** | Visual workflow orchestration *(Coming soon)* |
-| **PyFactory** | Full software generation engine *(In development)* |
-| **PyMind** | Autonomous reasoning systems *(Future)* |
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+flowchart TB
+    subgraph Factory["Software Factory"]
+        I["📝 Input<br/>Requirements"]
+        
+        subgraph Pipeline["Generation Pipeline"]
+            P1["🏗️ Architect<br/>Agent"]
+            P2["💻 Coder<br/>Agent"]
+            P3["🧪 Tester<br/>Agent"]
+            P4["📖 Documenter<br/>Agent"]
+            P5["🔍 Reviewer<br/>Agent"]
+        end
+        
+        O["📦 Output<br/>Complete System"]
+        
+        I --> P1
+        P1 --> P2
+        P2 --> P3
+        P3 --> P4
+        P4 --> P5
+        P5 --> O
+        
+        P5 -->|"issues"| P2
+    end
+```
 
 ---
 
-## Next Steps
+## Example: API Factory
 
-- [[code]] - Explore code operations in detail
-- [[Workflows]] - Build multi-agent pipelines
-- [[Design Philosophy]] - Understand our principles
+```python
+from pyagent import Agent
+from pyagent.blueprint import Workflow, Step, SupervisorPattern
+
+# Specialized factory agents
+architect = Agent(
+    name="Architect",
+    instructions="""
+    Design REST API architectures. Output:
+    - Endpoint structure
+    - Data models
+    - Authentication flow
+    - Error handling strategy
+    """
+)
+
+backend_dev = Agent(
+    name="BackendDev",
+    instructions="""
+    Implement Python FastAPI backends. Follow:
+    - Clean architecture
+    - Async patterns
+    - Proper validation
+    - Security best practices
+    """
+)
+
+db_engineer = Agent(
+    name="DBEngineer",
+    instructions="""
+    Design and implement database schemas. Include:
+    - Table definitions
+    - Relationships
+    - Indexes
+    - Migration scripts
+    """
+)
+
+test_engineer = Agent(
+    name="TestEngineer",
+    instructions="""
+    Write comprehensive tests. Cover:
+    - Unit tests
+    - Integration tests
+    - Edge cases
+    - Performance benchmarks
+    """
+)
+
+# Factory supervisor
+manager = Agent(
+    name="FactoryManager",
+    instructions="Coordinate the development team to build complete systems."
+)
+
+# Create the factory
+api_factory = SupervisorPattern(
+    manager=manager,
+    workers=[architect, backend_dev, db_engineer, test_engineer]
+)
+
+# Use the factory
+result = await api_factory.run("""
+Build a complete API for an e-commerce platform with:
+- Product catalog with categories
+- Shopping cart functionality
+- User accounts and auth
+- Order management
+- Payment integration ready (Stripe)
+""")
+
+# Output: Complete, tested, documented API codebase
+```
+
+---
+
+## Self-Healing Code
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+flowchart TB
+    subgraph Healing["Self-Healing Loop"]
+        G["Generate Code"]
+        T["Run Tests"]
+        C{"Tests Pass?"}
+        D["Debug & Fix"]
+        O["✅ Output"]
+        
+        G --> T
+        T --> C
+        C -->|No| D
+        D --> G
+        C -->|Yes| O
+    end
+```
+
+```python
+from pyagent import code
+
+async def self_healing_generate(spec: str, max_attempts: int = 3):
+    for attempt in range(max_attempts):
+        # Generate
+        generated = code.write(spec)
+        
+        # Test
+        test_results = code.test(generated)
+        
+        if test_results.all_passed:
+            return generated
+        
+        # Fix issues
+        spec = f"""
+        Original request: {spec}
+        Generated code had these issues: {test_results.failures}
+        Fix the issues and regenerate.
+        """
+    
+    return generated  # Best effort
+```
+
+---
+
+## Future Vision
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
+flowchart LR
+    subgraph Future["The Future"]
+        P["💬 Product<br/>Description"] --> F["🏭 Software<br/>Factory"]
+        F --> D["🚀 Deployed<br/>Application"]
+        
+        U["👤 User<br/>Feedback"] --> F
+    end
+```
+
+The ultimate Software Factory:
+1. **Natural language input**: Describe what you want
+2. **Automatic generation**: Complete, tested code
+3. **Self-deployment**: Push to production
+4. **Self-improvement**: Learn from user feedback
+
+---
+
+## PYAI's Role
+
+PYAI provides the foundation for building Software Factories:
+
+| Component | PYAI Module |
+|-----------|-------------|
+| Cognitive primitives | `easy/` module |
+| Agent orchestration | `blueprint/` module |
+| Code generation | `code.write()`, `code.review()` |
+| Memory & context | `sessions/`, `memory` |
+| Quality assurance | `evaluation/` module |
+
+---
+
+➡️ [[Design-Philosophy]] | [[Three-Dimensions]] | [[Home]]

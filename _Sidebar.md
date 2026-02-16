@@ -5,81 +5,122 @@
 ---
 
 ### 🚀 Getting Started
-- [[Quick Start]]
+- [[Quick-Start]]
 - [[Installation]]
 - [[Configuration]]
 
 ---
 
 ### 💡 Core Concepts
-- [[Three Dimensions]]
-- [[Software Factories]]
-- [[Design Philosophy]]
+- [[Three-Dimensions]]
+- [[Software-Factories]]
+- [[Design-Philosophy]]
 
 ---
 
-### 🎯 One-Liner APIs
-- [[ask]]
-- [[research]]
-- [[summarize]]
-- [[rag]]
-- [[generate]]
-- [[translate]]
-- [[extract]]
-- [[fetch]]
-- [[analyze]]
-- [[code]]
-- [[chat]]
+### 📦 Module Reference
 
----
+#### 🎯 Easy APIs
+- [[Easy-Module]]
+  - ask, research, summarize
+  - rag, generate, translate
+  - fetch, analyze, code
+  - handoff, guardrails, trace
 
-### 🤖 Agent Framework
-- [[Agent]]
-- [[Runner]]
-- [[Memory]]
-- [[LLM Providers]]
+#### 🧠 Core
+- [[Core-Module]]
+  - Agent
+  - LLMProvider
+  - Memory
 
----
+#### ⚡ Runner
+- [[Runner-Module]]
+  - Runner
+  - StreamingRunner
+  - RunConfig
 
-### 🔗 Multi-Agent
-- [[Workflows]]
-- [[Handoffs]]
-- [[Orchestration Patterns]]
+#### 🔗 Blueprint
+- [[Blueprint-Module]]
+  - Workflow
+  - Step
+  - Patterns
 
----
+#### 🛠️ Skills
+- [[Skills-Module]]
+  - @tool decorator
+  - SkillRegistry
+  - Built-in Skills
 
-### 🛠️ Tools & Skills
-- [[Creating Tools]]
-- [[Built-in Skills]]
-- [[OpenAPI Tools]]
-- [[Plugins]]
+#### 🔌 Kernel
+- [[Kernel-Module]]
+  - Kernel
+  - ServiceRegistry
+  - FilterRegistry
 
 ---
 
 ### 🏢 Enterprise
-- [[Kernel Registry]]
-- [[Sessions]]
-- [[Evaluation]]
-- [[Azure AD Auth]]
+
+#### 💾 Sessions
+- [[Sessions-Module]]
+  - SQLiteSessionStore
+  - RedisSessionStore
+
+#### 📊 Evaluation
+- [[Evaluation-Module]]
+  - Evaluator
+  - TestCase
+  - EvalSet
+
+#### 🎤 Voice
+- [[Voice-Module]]
+  - VoiceSession
+  - Transcription
+  - Synthesis
+
+#### 🖼️ Multimodal
+- [[Multimodal-Module]]
+  - ImageContent
+  - AudioContent
+  - VideoContent
+
+---
+
+### 🔗 Integrations
+
+#### 🗄️ Vector DB
+- [[VectorDB-Module]]
+  - ChromaDB
+  - Pinecone
+  - Qdrant
+  - Weaviate
+
+#### 📜 OpenAPI
+- [[OpenAPI-Module]]
+  - OpenAPIClient
+  - OpenAPIParser
+
+#### 🔌 Plugins
+- [[Plugins-Module]]
+  - PluginBase
+  - PluginRegistry
+
+#### 🔄 A2A Protocol
+- [[A2A-Module]]
+  - A2AClient
+  - A2AServer
+
+---
+
+### 🔐 Security
+- [[Azure-AD-Auth]]
 - [[Guardrails]]
 - [[Tracing]]
 
 ---
 
-### 🔬 Advanced
-- [[Voice]]
-- [[Multimodal]]
-- [[A2A Protocol]]
-- [[Vector Database]]
-
----
-
 ### 📚 Reference
-- [[API Reference]]
+- [[API-Reference]]
 - [[Architecture]]
 - [[Changelog]]
 - [[Contributing]]
-
----
-
-<sub>**Intelligence, Embedded.**</sub>
