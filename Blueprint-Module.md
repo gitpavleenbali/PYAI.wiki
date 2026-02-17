@@ -31,7 +31,7 @@ flowchart TB
 ## File Structure
 
 ```
-src/pyagent/blueprint/
+src/pyai/blueprint/
 ├── __init__.py
 ├── workflow.py      # Workflow and Step classes
 ├── patterns.py      # Orchestration patterns
@@ -49,8 +49,8 @@ Multi-step agent processes with context sharing.
 ### Basic Workflow
 
 ```python
-from pyagent import Agent
-from pyagent.blueprint import Workflow, Step
+from pyai import Agent
+from pyai.blueprint import Workflow, Step
 
 # Create agents
 researcher = Agent(name="Researcher", instructions="Find information")
@@ -109,7 +109,7 @@ flowchart TB
 ### Step Configuration
 
 ```python
-from pyagent.blueprint import Step, StepType
+from pyai.blueprint import Step, StepType
 
 # Agent step
 agent_step = Step(
@@ -145,7 +145,7 @@ condition_step = Step(
 Context passed through workflow steps.
 
 ```python
-from pyagent.blueprint import WorkflowContext
+from pyai.blueprint import WorkflowContext
 
 context = WorkflowContext()
 
@@ -180,7 +180,7 @@ flowchart LR
 ```
 
 ```python
-from pyagent.blueprint import ChainPattern
+from pyai.blueprint import ChainPattern
 
 chain = ChainPattern([
     researcher,
@@ -209,7 +209,7 @@ flowchart TB
 ```
 
 ```python
-from pyagent.blueprint import RouterPattern
+from pyai.blueprint import RouterPattern
 
 router = RouterPattern()
 
@@ -249,7 +249,7 @@ flowchart TB
 ```
 
 ```python
-from pyagent.blueprint import MapReducePattern
+from pyai.blueprint import MapReducePattern
 
 # Create mappers (parallel workers)
 mappers = [
@@ -290,7 +290,7 @@ flowchart TB
 ```
 
 ```python
-from pyagent.blueprint import SupervisorPattern
+from pyai.blueprint import SupervisorPattern
 
 pattern = SupervisorPattern(
     manager=Agent(name="Manager", instructions="Coordinate and delegate"),
@@ -311,7 +311,7 @@ result = await pattern.run("Build a REST API")
 Processing pipeline for data transformation.
 
 ```python
-from pyagent.blueprint import Pipeline, PipelineStage
+from pyai.blueprint import Pipeline, PipelineStage
 
 pipeline = Pipeline("DataPipeline")
 
@@ -338,8 +338,8 @@ result = await pipeline.run(input_data)
 ## Complex Workflow Example
 
 ```python
-from pyagent import Agent
-from pyagent.blueprint import Workflow, Step, StepType
+from pyai import Agent
+from pyai.blueprint import Workflow, Step, StepType
 
 # Define agents
 planner = Agent(name="Planner", instructions="Create project plans")

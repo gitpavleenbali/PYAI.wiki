@@ -32,7 +32,7 @@ flowchart TB
 ## File Structure
 
 ```
-src/pyagent/kernel/
+src/pyai/kernel/
 ├── __init__.py
 ├── kernel.py        # Main Kernel class
 ├── services.py      # Service registry
@@ -49,7 +49,7 @@ Central orchestration layer for AI applications.
 ### Basic Usage
 
 ```python
-from pyagent.kernel import Kernel
+from pyai.kernel import Kernel
 
 # Create kernel
 kernel = Kernel()
@@ -98,7 +98,7 @@ flowchart TB
 Fluent API for kernel construction.
 
 ```python
-from pyagent.kernel import KernelBuilder
+from pyai.kernel import KernelBuilder
 
 kernel = (KernelBuilder()
     # Add LLM services
@@ -159,7 +159,7 @@ flowchart TB
 ### Registry Operations
 
 ```python
-from pyagent.kernel import ServiceRegistry, Service, ServiceType
+from pyai.kernel import ServiceRegistry, Service, ServiceType
 
 registry = ServiceRegistry()
 
@@ -202,7 +202,7 @@ flowchart LR
 ### Creating Filters
 
 ```python
-from pyagent.kernel import Filter, FilterContext, FilterType
+from pyai.kernel import Filter, FilterContext, FilterType
 
 class LoggingFilter(Filter):
     """Log all kernel invocations."""
@@ -245,7 +245,7 @@ kernel.add_filter(AuthenticationFilter(api_key="..."))
 Execution context for kernel operations.
 
 ```python
-from pyagent.kernel import KernelContext
+from pyai.kernel import KernelContext
 
 # Create context
 context = KernelContext(
@@ -270,8 +270,8 @@ result = await kernel.invoke(
 ### Creating Plugins
 
 ```python
-from pyagent.kernel import KernelPlugin
-from pyagent.skills import tool
+from pyai.kernel import KernelPlugin
+from pyai.skills import tool
 
 class WeatherPlugin(KernelPlugin):
     """Weather information plugin."""
@@ -304,7 +304,7 @@ forecast = await kernel.invoke("weather", "get_forecast", city="NYC", days=5)
 ## Creating Agents with Kernel
 
 ```python
-from pyagent.kernel import Kernel
+from pyai.kernel import Kernel
 
 # Create kernel with services
 kernel = (KernelBuilder()
@@ -330,9 +330,9 @@ result = await agent.run("What's the weather in NYC?")
 ## Full Example
 
 ```python
-from pyagent.kernel import Kernel, KernelBuilder
-from pyagent.core.llm import OpenAIProvider
-from pyagent.sessions import RedisSessionStore
+from pyai.kernel import Kernel, KernelBuilder
+from pyai.core.llm import OpenAIProvider
+from pyai.sessions import RedisSessionStore
 
 # Initialize services
 openai = OpenAIProvider(api_key="...")

@@ -27,7 +27,7 @@ flowchart TB
 ## File Structure
 
 ```
-src/pyagent/sessions/
+src/pyai/sessions/
 ├── __init__.py
 ├── base.py          # Session and Store base classes
 ├── manager.py       # SessionManager
@@ -45,7 +45,7 @@ Central interface for session management.
 ### Basic Usage
 
 ```python
-from pyagent.sessions import SessionManager, SQLiteSessionStore
+from pyai.sessions import SessionManager, SQLiteSessionStore
 
 # Create manager with SQLite storage
 manager = SessionManager(
@@ -73,7 +73,7 @@ session = manager.get_session(session.session_id)
 Represents a conversation session with full state.
 
 ```python
-from pyagent.sessions import Session
+from pyai.sessions import Session
 
 session = Session(
     session_id="sess_abc123",
@@ -108,7 +108,7 @@ print(session.message_count)
 Local file-based storage. Great for development and single-server deployments.
 
 ```python
-from pyagent.sessions import SQLiteSessionStore
+from pyai.sessions import SQLiteSessionStore
 
 store = SQLiteSessionStore(
     path="sessions.db",
@@ -121,7 +121,7 @@ store = SQLiteSessionStore(
 Distributed storage for multi-server deployments.
 
 ```python
-from pyagent.sessions import RedisSessionStore
+from pyai.sessions import RedisSessionStore
 
 store = RedisSessionStore(
     url="redis://localhost:6379",
@@ -135,7 +135,7 @@ store = RedisSessionStore(
 In-memory storage for testing and development.
 
 ```python
-from pyagent.sessions import MemorySessionStore
+from pyai.sessions import MemorySessionStore
 
 store = MemorySessionStore()  # Cleared on restart
 ```
@@ -181,8 +181,8 @@ flowchart LR
 ## Using with Agents
 
 ```python
-from pyagent import Agent, Runner
-from pyagent.sessions import SessionManager, SQLiteSessionStore
+from pyai import Agent, Runner
+from pyai.sessions import SessionManager, SQLiteSessionStore
 
 # Setup
 manager = SessionManager(store=SQLiteSessionStore("chat.db"))
@@ -255,7 +255,7 @@ manager.clear_all()
 ## Custom Session Store
 
 ```python
-from pyagent.sessions import SessionStore, Session
+from pyai.sessions import SessionStore, Session
 
 class PostgresSessionStore(SessionStore):
     """PostgreSQL session storage."""
