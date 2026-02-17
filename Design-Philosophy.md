@@ -1,307 +1,211 @@
-# 💡 Design Philosophy
+# Design Philosophy
 
-The principles and thinking behind PYAI's architecture.
+PYAI is built on four fundamental principles that guide every design decision.
 
 ---
 
-## Core Principles
+## 1. Intelligence as Infrastructure
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
-flowchart TB
-    subgraph Principles["Design Principles"]
-        P1["🎯 Simplicity First"]
-        P2["🔋 Batteries Included"]
-        P3["📐 Progressive Complexity"]
-        P4["🧠 Intelligence as Infrastructure"]
-        P5["🔧 Composability"]
-    end
+> *AI shouldn't be bolted on — it should be woven in.*
+
+PYAI treats intelligence as a first-class architectural component, not an afterthought.
+
+### What This Means
+
+| Traditional Approach | PYAI Approach |
+|---------------------|---------------|
+| AI as a feature | AI as infrastructure |
+| Call AI when needed | AI embedded throughout |
+| Separate AI service | Unified intelligence layer |
+| Manual orchestration | Automatic coordination |
+
+### In Practice
+
+```python
+# Not this (AI as add-on)
+response = openai.chat.completions.create(...)
+parsed = json.loads(response.choices[0].message.content)
+validated = validate(parsed)
+# ... more manual wiring
+
+# This (AI as infrastructure)
+from pyagent import extract
+data = extract(text, ["name", "email", "phone"])
+# Intelligence is the infrastructure
 ```
 
 ---
 
-## 1. Simplicity First
+## 2. Progressive Complexity
 
-**One line should accomplish one task.**
+> *Start with one line. Scale to software factories. Same API, same patterns, infinite scale.*
+
+PYAI grows with your needs. Simple tasks stay simple. Complex tasks become possible.
+
+### The Progression
 
 ```python
-# This is all you need
-from pyagent import ask
+# 🌱 Level 1: One Line
 answer = ask("What is Python?")
+
+# 🌿 Level 2: Configured Agent
+agent = Agent(
+    name="Explainer",
+    instructions="Explain concepts clearly",
+    tools=[search_tool]
+)
+result = Runner.run_sync(agent, "Explain Python")
+
+# 🌳 Level 3: Multi-Agent Workflow
+workflow = (Workflow("ExplainPipeline")
+    .add_step(Step("research", researcher))
+    .add_step(Step("explain", explainer))
+    .add_step(Step("review", reviewer))
+    .build())
+result = await workflow.run("Explain Python comprehensively")
+
+# 🏔️ Level 4: Full Orchestration
+kernel = (KernelBuilder()
+    .add_llm(azure_client, name="primary")
+    .add_memory(redis_store)
+    .add_plugins([ResearchPlugin(), WritingPlugin()])
+    .build())
 ```
 
-Not this:
-```python
-# Other frameworks require this
-from some_framework import LLM, Chain, Prompt, Output
-llm = LLM(api_key="...", model="gpt-4", temperature=0.7)
-prompt = Prompt(template="Answer this: {question}")
-chain = Chain(llm=llm, prompt=prompt)
-output = Output(parser=StringParser())
-result = chain.run(question="What is Python?")
-answer = output.parse(result)
-```
+### Same Patterns Throughout
+
+Whether you use one-liners or full orchestration, the patterns remain consistent:
+- Input → Processing → Output
+- Tools extend capabilities
+- Memory persists context
+- Evaluation ensures quality
 
 ---
 
-## 2. Batteries Included
+## 3. Zero Friction
 
-**Everything you need, out of the box.**
+> *No boilerplate. No ceremony. If it takes more than 3 lines for a common task, we failed.*
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
-flowchart TB
-    subgraph Batteries["Batteries Included"]
-        B1["One-liner APIs"]
-        B2["Agent Framework"]
-        B3["Orchestration"]
-        B4["Memory"]
-        B5["Sessions"]
-        B6["Evaluation"]
-        B7["Vector DB"]
-        B8["Voice"]
-        B9["Multimodal"]
-    end
+Every API is designed for minimal cognitive load.
+
+### The Three-Line Rule
+
+Common tasks should never require more than 3 lines:
+
+```python
+# RAG: 2 lines
+docs = rag.index("./documents")
+answer = docs.ask("What's the conclusion?")
+
+# Custom agent: 3 lines
+agent = Agent(name="Helper", instructions="Be helpful")
+result = Runner.run_sync(agent, "Hello")
+print(result.final_output)
+
+# Multi-agent: 3 lines
+workflow = Workflow("Pipeline").add_step(...).build()
+result = await workflow.run("Task")
+print(result)
 ```
 
-| Need | PYAI Has It |
-|------|-------------|
-| Question answering | `ask()` |
-| Research | `research()` |
-| RAG | `rag.index()`, `rag.ask()` |
-| Agents | `Agent`, `Runner` |
-| Multi-agent | `Workflow`, `Patterns` |
-| Memory | `Memory`, `Sessions` |
-| Tools | `@tool`, `Skills` |
-| Testing | `Evaluator` |
+### Compare to Others
+
+| Task | LangChain | CrewAI | PYAI |
+|------|-----------|--------|------|
+| Simple question | 10+ lines | N/A | 1 line |
+| RAG setup | 15+ lines | N/A | 2 lines |
+| Agent with tools | 20+ lines | 25+ lines | 5 lines |
+| Multi-agent | 40+ lines | 50+ lines | 10 lines |
 
 ---
 
-## 3. Progressive Complexity
+## 4. Production Ready
 
-**Start simple, scale up when needed.**
+> *Type hints. Error handling. Retry logic. Rate limiting. Caching. Built in, not bolted on.*
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
-flowchart LR
-    subgraph Progression["Progressive Complexity"]
-        L1["Level 1<br/>One-liners"] --> L2["Level 2<br/>Agents"]
-        L2 --> L3["Level 3<br/>Workflows"]
-        L3 --> L4["Level 4<br/>Kernel"]
-    end
-```
+PYAI is designed for production from day one.
 
-### Level 1: One-liners
-```python
-from pyagent import ask
-answer = ask("Hello!")
-```
+### Built-In Features
 
-### Level 2: Agents
+| Feature | Description |
+|---------|-------------|
+| **Type Hints** | Full typing throughout for IDE support |
+| **Error Handling** | Structured exceptions with context |
+| **Retry Logic** | Automatic retries with backoff |
+| **Rate Limiting** | Built-in rate limit handling |
+| **Caching** | Response caching for efficiency |
+| **Tracing** | Full observability |
+| **Azure AD** | Enterprise authentication |
+| **Sessions** | Persistent conversation state |
+| **Evaluation** | Testing framework included |
+
+### Example: Production Agent
+
 ```python
 from pyagent import Agent, Runner
-agent = Agent(name="Helper", instructions="Be helpful")
-result = Runner.run_sync(agent, "Hello!")
-```
+from pyagent.runner import RunConfig
+from pyagent.sessions import SessionManager, SQLiteSessionStore
 
-### Level 3: Workflows
-```python
-from pyagent.blueprint import Workflow, Step
-workflow = (Workflow("Pipeline")
-    .add_step(Step("research", researcher))
-    .add_step(Step("write", writer))
-    .build())
-```
-
-### Level 4: Kernel
-```python
-from pyagent.kernel import KernelBuilder
-kernel = (KernelBuilder()
-    .add_llm(provider, is_default=True)
-    .add_plugin(WeatherPlugin())
-    .add_filter(LoggingFilter())
-    .build())
-```
-
----
-
-## 4. Intelligence as Infrastructure
-
-**AI is not a feature — it's the foundation.**
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
-flowchart TB
-    subgraph Traditional["Traditional View"]
-        A1["Application"]
-        A2["+ AI Feature"]
-    end
-    
-    subgraph PYAI["PYAI View"]
-        B1["🧠 Intelligence Layer"]
-        B2["Application Built On It"]
-    end
-```
-
-Traditional thinking: "Let's add AI to our app."
-
-PYAI thinking: "Let's build our app on intelligent infrastructure."
-
----
-
-## 5. Composability
-
-**Small pieces that combine into powerful systems.**
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
-flowchart TB
-    subgraph Compose["Composable Design"]
-        A["ask()"]
-        B["summarize()"]
-        C["extract()"]
-        
-        A --> AG["Agent"]
-        B --> AG
-        C --> AG
-        
-        AG --> WF["Workflow"]
-        AG2["Agent 2"] --> WF
-        
-        WF --> FAC["Factory"]
-    end
-```
-
-```python
-# Compose functions
-def analyze_and_summarize(text):
-    entities = extract(text, ["names", "dates"])
-    summary = summarize(text)
-    return {"entities": entities, "summary": summary}
-
-# Compose agents
-workflow = (Workflow("Analysis")
-    .add_step(Step("extract", extractor_agent))
-    .add_step(Step("analyze", analyzer_agent))
-    .add_step(Step("summarize", summarizer_agent))
-    .build())
-```
-
----
-
-## API Design Guidelines
-
-### 1. Sensible Defaults
-
-```python
-# Works immediately with no configuration
-answer = ask("Hello")
-
-# But everything is configurable
-answer = ask(
-    "Hello",
-    model="gpt-4",
-    temperature=0.5,
-    max_tokens=500
-)
-```
-
-### 2. Explicit over Implicit
-
-```python
-# Clear what's happening
+# Production-grade configuration
 agent = Agent(
-    name="Assistant",
-    instructions="You are helpful",
-    tools=[search, calculate],
-    memory=ConversationMemory()
+    name="ProductionBot",
+    instructions="You are a helpful assistant.",
+    tools=[verified_tool],
 )
-```
 
-### 3. Fail Gracefully
+config = RunConfig(
+    max_turns=10,
+    timeout=60,
+    trace_enabled=True,
+)
 
-```python
-# Clear error messages
-result = Runner.run_sync(agent, "query")
-if result.status == RunStatus.FAILED:
-    print(f"Failed: {result.error}")
-    print(f"Partial output: {result.partial_output}")
+sessions = SessionManager(store=SQLiteSessionStore("prod.db"))
+
+# Run with full production features
+session = sessions.get_or_create("user-123")
+result = Runner.run_sync(agent, user_input, config=config, session=session)
+sessions.save(session)
 ```
 
 ---
 
-## Architectural Decisions
+## Guiding Questions
 
-### Why Lazy Loading?
+When designing PYAI features, we ask:
 
-```python
-# Modules load only when needed
-from pyagent import ask  # Only loads easy/ask.py
-from pyagent import Agent  # Only loads core/agent.py
-```
-
-Benefits:
-- Fast import times
-- Lower memory usage
-- Smaller dependency footprint
-
-### Why Multi-Provider?
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': 'transparent', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ffffff', 'lineColor': '#ffffff', 'secondaryColor': 'transparent', 'tertiaryColor': 'transparent', 'background': 'transparent', 'mainBkg': 'transparent', 'nodeBorder': '#ffffff', 'clusterBkg': 'transparent', 'clusterBorder': '#ffffff', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent', 'nodeTextColor': '#ffffff'}}}%%
-flowchart LR
-    subgraph Multi["Multi-Provider Support"]
-        PYAI["PYAI"] --> OAI["OpenAI"]
-        PYAI --> AZ["Azure"]
-        PYAI --> AN["Anthropic"]
-        PYAI --> OL["Ollama"]
-    end
-```
-
-Benefits:
-- No vendor lock-in
-- Use best model for task
-- Fallback options
-- Cost optimization
-
-### Why Async-First?
-
-```python
-# Async by default
-result = await agent.run("query")
-
-# Sync wrapper for convenience
-result = Runner.run_sync(agent, "query")
-```
-
-Benefits:
-- Better concurrency
-- Streaming support
-- Modern Python patterns
+1. **Can a new user do this in under 3 lines?**
+2. **Does this work out of the box with sensible defaults?**
+3. **Can power users still access full control?**
+4. **Is this production-ready without additional setup?**
+5. **Does this follow the patterns users already know?**
 
 ---
 
-## Comparison Philosophy
+## The Result
 
-| Other Frameworks | PYAI |
-|------------------|------|
-| Configuration-heavy | Convention over configuration |
-| Steep learning curve | Progressive disclosure |
-| AI as add-on | AI as foundation |
-| Verbose APIs | Concise APIs |
-| Single provider | Multi-provider |
+PYAI achieves the rare combination of:
+
+```
+┌─────────────────────────────────────────┐
+│           SIMPLICITY                     │
+│   ┌─────────────────────────────────┐   │
+│   │         POWER                    │   │
+│   │   ┌─────────────────────────┐   │   │
+│   │   │     PRODUCTION          │   │   │
+│   │   │   ┌─────────────────┐   │   │   │
+│   │   │   │  ENTERPRISE     │   │   │   │
+│   │   │   └─────────────────┘   │   │   │
+│   │   └─────────────────────────┘   │   │
+│   └─────────────────────────────────┘   │
+└─────────────────────────────────────────┘
+```
+
+All four, no tradeoffs.
 
 ---
 
-## The PYAI Way
+## Next Steps
 
-1. **Start with one line** — `ask("Hello")`
-2. **Add agents when needed** — `Agent`, `Runner`
-3. **Orchestrate for complexity** — `Workflow`, `Patterns`
-4. **Scale with Kernel** — Enterprise features
-
-Every step up unlocks more power while preserving simplicity.
-
----
-
-➡️ [[Three-Dimensions]] | [[Software-Factories]] | [[Home]]
+- [[Quick Start]] - See the philosophy in action
+- [[Three Dimensions]] - The architecture
+- [[Agent]] - Build your first agent
